@@ -3,18 +3,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Secret For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0820;--fg:#fff4e0;--muted:#c9bde6;--gold:#ffd27a;--pink:#ff7eb6;--card:#1b1540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse at top,#2a1a5e,var(--bg) 70%);color:var(--fg);font-family:Georgia,"Times New Roman",serif;text-align:center;overflow:hidden}
+body{background:radial-gradient(ellipse at top,#2a1a5e,var(--bg) 70%);color:var(--fg);font-family:Poppins,system-ui,sans-serif;text-align:center;overflow:hidden}
 #sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #fx{z-index:20}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;z-index:5;animation:in .8s}
 .scr.on{display:flex}
 @keyframes in{from{opacity:0;transform:scale(.96)}}
-h1,h2{margin:0;font-weight:400;color:var(--gold);font-style:italic}
-h1{font-size:clamp(2.2rem,11vw,3.6rem)}h2{font-size:1.7rem}
+h1,h2{margin:0;font-weight:700;color:var(--gold);font-family:'Dancing Script',cursive}
+h1{font-size:clamp(2.8rem,13vw,4.4rem);text-shadow:0 0 24px rgba(255,210,122,.45)}h2{font-size:2.1rem;text-shadow:0 0 18px rgba(255,126,182,.35)}
 p{margin:0;color:var(--muted);line-height:1.6;max-width:420px}
 .btn{background:linear-gradient(135deg,var(--gold),var(--pink));color:#2a1240;border:0;border-radius:99px;padding:13px 30px;font:600 1rem system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(255,126,182,.35)}
 .dates{display:flex;gap:10px;align-items:center}
@@ -26,7 +27,7 @@ p{margin:0;color:var(--muted);line-height:1.6;max-width:420px}
 #stage{position:relative;width:100%;max-width:420px;height:55vh}
 .star{position:absolute;font-size:2.6rem;cursor:pointer;animation:tw 1.6s infinite alternate;filter:drop-shadow(0 0 10px var(--gold))}
 @keyframes tw{to{transform:scale(1.25) rotate(15deg)}}
-#words{font-size:1.6rem;color:var(--gold);font-style:italic;min-height:3.6em;line-height:1.4}
+#words{font-family:'Dancing Script',cursive;font-size:2.2rem;color:var(--gold);min-height:3.6em;line-height:1.4}
 .cake{font-size:6rem;position:relative;cursor:pointer;user-select:none}
 .fl{position:absolute;left:50%;top:-38px;transform:translateX(-50%);font-size:2.4rem;animation:f .3s infinite alternate;transition:opacity .5s}
 .fl.out{opacity:0;animation:none}
@@ -34,8 +35,8 @@ p{margin:0;color:var(--muted);line-height:1.6;max-width:420px}
 #deck{position:relative;width:min(78vw,300px);height:min(100vw,400px);touch-action:pan-y}
 .pol{position:absolute;inset:0;background:#fff8ee;border-radius:10px;padding:12px 12px 52px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .45s,opacity .45s;color:#3a2450}
 .pol .ph{width:100%;height:100%;border-radius:4px;background:linear-gradient(135deg,#ff7eb6,#7c5cff,#ffd27a) center/cover;display:flex;align-items:center;justify-content:center;font-size:4rem}
-.pol .cp{position:absolute;bottom:14px;left:0;right:0;font:italic 1.05rem Georgia}
-#letter{background:#fff8ee;color:#3a2450;border-radius:6px;padding:24px;max-width:380px;width:100%;max-height:62vh;overflow:auto;text-align:left;font:1.05rem/1.7 Georgia;white-space:pre-wrap;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.pol .cp{position:absolute;bottom:14px;left:0;right:0;font:600 1.5rem 'Dancing Script',cursive}
+#letter{background:#fff8ee;color:#3a2450;border-radius:6px;padding:24px;max-width:380px;width:100%;max-height:62vh;overflow:auto;text-align:left;font:1.5rem/1.5 'Dancing Script',cursive;white-space:pre-wrap;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .gift{font-size:6rem;cursor:pointer;animation:bn 1.2s infinite alternate}
 @keyframes bn{to{transform:translateY(-14px) rotate(-4deg)}}
 #gp{width:min(78vw,300px);height:min(78vw,300px);border-radius:22px;overflow:hidden;border:4px solid var(--gold);box-shadow:0 0 40px rgba(255,210,122,.5);display:flex;align-items:center;justify-content:center;background:var(--card);animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
@@ -48,6 +49,16 @@ p{margin:0;color:var(--muted);line-height:1.6;max-width:420px}
 .qopt.no{background:#8a1f3d;border-color:var(--pink)}
 #mu{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--card);color:var(--fg);font-size:1.3rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 #micm{color:var(--pink);font:.9rem system-ui;min-height:1.2em}
+.btn,.qopt,.dates input{font-family:Poppins,system-ui,sans-serif}
+.btn{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 8px 30px rgba(255,126,182,.6)}}
+#lock>div:first-child{animation:bn 2s infinite alternate}
+#nm{background:linear-gradient(90deg,#ffd27a,#ff7eb6,#ffd27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shn 3s linear infinite;font-size:clamp(3rem,14vw,4.8rem)}
+@keyframes shn{to{background-position:200% 0}}
+.pol::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,210,122,.8);border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.qopt{background:rgba(27,21,64,.75);backdrop-filter:blur(6px)}
+.fh{position:fixed;bottom:-40px;pointer-events:none;z-index:2;opacity:.75;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
 .hide{display:none!important}
 #pen{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);font-size:1.4rem;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
 #ed{position:fixed;inset:0;z-index:50;background:#120d2e;overflow:auto;text-align:left;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 90px;font-family:system-ui,sans-serif}
@@ -111,7 +122,7 @@ p{margin:0;color:var(--muted);line-height:1.6;max-width:420px}
 
 <div class="scr" id="mem">
   <h2>Our moments</h2>
-  <p>Tap or swipe the photo</p>
+  <p id="cnt">Tap or swipe the photo 👆</p>
   <div id="deck"></div>
 </div>
 
@@ -270,7 +281,7 @@ function deck(){
 }
 let sx0=0;
 function next(){
-  const c=cards.shift();
+  const c=cards.shift();$("cnt").textContent=cards.length?cards.length+" more 💕":"";
   if(c){c.style.transform="translateX(130%) rotate(20deg)";c.style.opacity=0;setTimeout(()=>c.remove(),450)}
   if(!cards.length)setTimeout(letter,500);
 }
@@ -368,4 +379,5 @@ $("e_save").onclick=async()=>{
     if(u&&art&&await u.isOwner()){$("pen").classList.remove("hide");$("pen").onclick=openEd}
   }catch(e){}
 })();
+setInterval(()=>{const e=document.createElement("span");e.className="fh";e.textContent=["💖","✨","💫","🎈","💗","🌸"][Math.random()*6|0];e.style.left=Math.random()*100+"vw";e.style.fontSize=(14+Math.random()*18)+"px";e.style.animationDuration=(7+Math.random()*6)+"s";document.body.append(e);setTimeout(()=>e.remove(),14000)},900);
 </script></body></html>
